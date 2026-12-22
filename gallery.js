@@ -44,51 +44,14 @@ const galleryItems = [
 ];
 
 const gallery = document.querySelector("#gallery");
-const filters = document.querySelector("#filters");
-const count = document.querySelector("#gallery-count");
 const lightbox = document.querySelector("#lightbox");
 const lightboxImage = document.querySelector("#lightbox-image");
 const lightboxTitle = document.querySelector("#lightbox-title");
 const lightboxMeta = document.querySelector("#lightbox-meta");
-let activeCategory = "全部";
 let currentIndex = 0;
 
-function createFilterButton(category) {
-  const button = document.createElement("button");
-  button.type = "button";
-  button.className = "filter";
-  button.textContent = category;
-  button.dataset.category = category;
-  button.setAttribute("aria-pressed", String(category === activeCategory));
-  button.addEventListener("click", () => {
-    activeCategory = category;
-    renderGallery();
-  });
-  return button;
-}
-
-function renderFilters() {
-  const categories = ["全部", ...new Set(galleryItems.map((item) => item.category))];
-  filters.replaceChildren(...categories.map(createFilterButton));
-}
-
-function visibleItems() {
-  return activeCategory === "全部"
-    ? galleryItems
-    : galleryItems.filter((item) => item.category === activeCategory);
-}
-
 function renderGallery() {
-  const items = visibleItems();
-  count.textContent = `${String(items.length).padStart(2, "0")} 张作品`;
-
-  filters.querySelectorAll(".filter").forEach((button) => {
-    const active = button.dataset.category === activeCategory;
-    button.classList.toggle("active", active);
-    button.setAttribute("aria-pressed", String(active));
-  });
-
-  const cards = items.map((item, index) => {
+  const cards = galleryItems.map((item, index) => {
     const figure = document.createElement("figure");
     figure.className = "gallery-item";
 
@@ -131,8 +94,7 @@ function openLightbox(index) {
 }
 
 function updateLightbox() {
-  const items = visibleItems();
-  const item = items[currentIndex];
+  const item = galleryItems[currentIndex];
   lightboxImage.src = item.src;
   lightboxImage.alt = item.alt;
   lightboxTitle.textContent = item.title;
@@ -140,7 +102,7 @@ function updateLightbox() {
 }
 
 function moveLightbox(direction) {
-  const itemCount = visibleItems().length;
+  const itemCount = galleryItems.length;
   currentIndex = (currentIndex + direction + itemCount) % itemCount;
   updateLightbox();
 }
@@ -168,5 +130,4 @@ lightbox.addEventListener("keydown", (event) => {
   if (event.key === "ArrowRight") moveLightbox(1);
 });
 
-renderFilters();
 renderGallery();

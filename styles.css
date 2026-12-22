@@ -58,49 +58,11 @@ main {
   padding: clamp(28px, 5vw, 64px) 0 clamp(72px, 9vw, 120px);
 }
 
-.toolbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 24px;
-  margin-bottom: clamp(24px, 4vw, 48px);
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-}
-
-.filter {
-  padding: 7px 11px;
-  color: var(--muted);
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  font: inherit;
-  font-size: 12px;
-}
-
-.filter:hover,
-.filter.active {
-  color: var(--paper);
-  background: var(--ink);
-}
-
-.filter:focus-visible,
 .image-button:focus-visible,
 .lightbox button:focus-visible,
 footer a:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
-}
-
-.count {
-  margin: 0;
-  color: var(--muted);
-  font-size: 12px;
-  white-space: nowrap;
 }
 
 .gallery {
@@ -255,10 +217,6 @@ footer a {
 
   main {
     padding: 0 20px;
-  }
-
-  .toolbar {
-    align-items: flex-end;
   }
 
   .gallery {
