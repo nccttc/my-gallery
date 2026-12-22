@@ -104,7 +104,7 @@ footer a:focus-visible {
 }
 
 .gallery {
-  column-count: 3;
+  column-count: 5;
   column-gap: clamp(14px, 2vw, 28px);
 }
 
