@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="一个轻量、响应式的 GitHub Pages 图片画廊"
+    />
+    <title>Lightbox — 图片画廊</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Serif+SC:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="返回画廊顶部">
+        <span class="brand-mark" aria-hidden="true"></span>
+        Lightbox
+      </a>
+      <p class="header-note">A quiet collection of moments.</p>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="page-title">
+        <p class="eyebrow">Selected works · 2026</p>
+        <h1 id="page-title">发现光与影的<br /><em>日常瞬间</em></h1>
+        <p class="intro">
+          一个轻量画廊。把图片放进 <code>images</code> 文件夹，
+          在 <code>gallery.js</code> 中添加一条记录即可。
+        </p>
+      </section>
+
+      <section class="gallery-section" aria-label="图片画廊">
+        <div class="toolbar">
+          <div class="filters" id="filters" aria-label="筛选图片"></div>
+          <p class="count" id="gallery-count" aria-live="polite"></p>
+        </div>
+        <div class="gallery" id="gallery"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Designed for GitHub Pages</p>
+      <a href="#page-title">回到顶部 ↑</a>
+    </footer>
+
+    <dialog class="lightbox" id="lightbox" aria-label="图片预览">
+      <button class="lightbox-close" type="button" aria-label="关闭预览">
+        <span aria-hidden="true">×</span>
+      </button>
+      <button class="lightbox-nav lightbox-prev" type="button" aria-label="上一张">
+        ‹
+      </button>
+      <figure>
+        <img id="lightbox-image" alt="" />
+        <figcaption>
+          <span id="lightbox-title"></span>
+          <span id="lightbox-meta"></span>
+        </figcaption>
+      </figure>
+      <button class="lightbox-nav lightbox-next" type="button" aria-label="下一张">
+        ›
+      </button>
+    </dialog>
+
+    <script src="gallery.js"></script>
+  </body>
+</html>
